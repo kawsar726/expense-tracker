@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Manager</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2344/2344132.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW Registered!', reg))
+                    .catch(err => console.log('SW Failed', err));
+            });
+        }
+    </script>
+</head>
+<body class="bg-gray-50 pb-24">
+
+    <div class="bg-white px-5 py-4 shadow-sm sticky top-0 z-20 flex justify-between items-center">
+        <button id="langBtn" onclick="toggleLanguage()" class="bg-gray-100 px-3 py-1 rounded-full text-xs font-bold text-gray-600">বাংলা</button>
+        <h2 class="text-xl font-bold text-gray-800 flex-1 text-center pr-10" data-i18n="new_transaction">New Transaction</h2>
+    </div>
+
+    <form id="transactionForm" class="p-5 space-y-5">
+        <div class="grid grid-cols-2 bg-gray-100 p-1 rounded-xl">
+            <button type="button" id="tabExpense" class="py-2.5 rounded-lg text-sm font-bold shadow-sm bg-white text-red-600 transition-all" onclick="switchType('expense')" data-i18n="expense">Expense</button>
+            <button type="button" id="tabIncome" class="py-2.5 rounded-lg text-sm font-bold text-gray-500 transition-all" onclick="switchType('income')" data-i18n="income">Income</button>
+        </div>
+        <input type="hidden" id="entryType" value="expense">
+
+        <div>
+            <label class="text-xs font-bold text-gray-500 uppercase" data-i18n="amount">Amount</label>
+            <input type="number" id="amount" class="w-full mt-1 px-4 py-3 border border-gray-200 rounded-xl font-bold text-lg text-center" placeholder="0" required>
+        </div>
+
+        <div>
+            <label class="text-xs font-bold text-gray-500 uppercase" data-i18n="description">Description</label>
+            <input type="text" id="title" class="w-full mt-1 px-4 py-3 border border-gray-200 rounded-xl" placeholder="Details" required>
+        </div>
+
+        <div>
+            <label class="text-xs font-bold text-gray-500 uppercase" data-i18n="category">Category</label>
+            <select id="category" class="w-full mt-1 px-4 py-3 border border-gray-200 rounded-xl bg-white">
+                <option value="Food">🍔 Food</option>
+                <option value="Transport">🚗 Transport</option>
+                <option value="Shopping">🛒 Shopping</option>
+                <option value="Bills">💡 Bills</option>
+                <option value="Salary">💰 Salary</option>
+                <option value="Other">✨ Other</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="text-xs font-bold text-gray-500 uppercase" data-i18n="date">Date</label>
+            <input type="date" id="date" class="w-full mt-1 px-4 py-3 border border-gray-200 rounded-xl" required>
+        </div>
+
+        <button type="submit" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold text-lg shadow-lg mt-4 hover:bg-indigo-700 transition" data-i18n="save">Save</button>
+    </form>
+
+    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around py-3 shadow-[0_-5px_10px_rgba(0,0,0,0.05)] z-50">
+        <a href="index.html" class="flex flex-col items-center text-gray-400 hover:text-indigo-500"><i class="fas fa-home text-lg"></i><span class="text-[10px] font-bold mt-1" data-i18n="home">Home</span></a>
+        <a href="expense.html" class="flex flex-col items-center text-indigo-600"><i class="fas fa-plus-circle text-lg"></i><span class="text-[10px] font-bold mt-1" data-i18n="add">Add</span></a>
+        <a href="lend.html" class="flex flex-col items-center text-gray-400 hover:text-indigo-500"><i class="fas fa-hand-holding-usd text-lg"></i><span class="text-[10px] font-bold mt-1" data-i18n="lend">Lend</span></a>
+        <a href="history.html" class="flex flex-col items-center text-gray-400 hover:text-indigo-500"><i class="fas fa-list-alt text-lg"></i><span class="text-[10px] font-bold mt-1" data-i18n="history">History</span></a>
+        <a href="person.html" class="flex flex-col items-center text-gray-400 hover:text-indigo-500"><i class="fas fa-users text-lg"></i><span class="text-[10px] font-bold mt-1" data-i18n="people">People</span></a>
+    </nav>
+
+    <script src="popup.js"></script>
+    <script src="expense.js"></script>
+    <script src="lang.js"></script>
+</body>
+</html>
